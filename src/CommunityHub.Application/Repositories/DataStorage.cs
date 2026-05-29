@@ -33,4 +33,15 @@ public static class DataStorage
         allLines.AddRange(lines);
         File.WriteAllLines(filePath, allLines);
     }
+
+    public static void InitializeIfEmpty(string filePath, string header, List<string>? seedLines = null)
+    {
+        if (File.Exists(filePath)) return;
+
+        var lines = new List<string> { header };
+        if (seedLines != null)
+            lines.AddRange(seedLines);
+        Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+        File.WriteAllLines(filePath, lines);
+    }
 }
