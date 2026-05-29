@@ -1,0 +1,47 @@
+<Window x:Class="CommunityHub.Ui.Views.UnosStanaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Unos stana" Height="400" Width="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Broj stana:" FontSize="13"/>
+            <TextBox x:Name="BrojStanaTextBox" FontSize="13" Padding="4"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Opis (kvadratura, struktura...):" FontSize="13"/>
+            <TextBox x:Name="OpisTextBox" FontSize="13" Padding="4"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Broj soba:" FontSize="13"/>
+            <TextBox x:Name="BrojSobaTextBox" FontSize="13" Padding="4"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Maks. broj stanara:" FontSize="13"/>
+            <TextBox x:Name="MaxStanaraTextBox" FontSize="13" Padding="4"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="4" x:Name="ErrorTextBlock"
+                   Foreground="Red" FontSize="12"
+                   TextWrapping="Wrap" Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="Sacuvaj" Padding="15,8" Margin="0,0,10,0"
+                    FontSize="14" Click="SacuvajButton_Click"/>
+            <Button Content="Otkazi" Padding="15,8"
+                    FontSize="14" Click="OtkaziButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
