@@ -1,0 +1,57 @@
+<Window x:Class="SimsProj.Ui.Views.UpravnikZahteviWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Upravljanje zahtevima" Height="550" Width="850"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2C3E50" Padding="15">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Filter:" Foreground="White"
+                               VerticalAlignment="Center" Margin="0,0,10,0" FontSize="14"/>
+                    <ComboBox x:Name="FilterComboBox" Width="180" FontSize="13"
+                              SelectionChanged="FilterComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Svi" IsSelected="True"/>
+                        <ComboBoxItem Content="Na cekanju"/>
+                        <ComboBoxItem Content="Odobreni"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Content="Pocetna" HorizontalAlignment="Right"
+                        Padding="15,8" FontSize="14" Click="PocetnaButton_Click"/>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1" x:Name="ZahteviDataGrid"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" Margin="15" FontSize="13">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="JMBG stanara" Binding="{Binding JmbgStanara}" Width="140"/>
+                <DataGridTextColumn Header="Zgrada" Binding="{Binding SifraZgrade}" Width="100"/>
+                <DataGridTextColumn Header="Br. stana" Binding="{Binding BrojStana}" Width="80"/>
+                <DataGridTextColumn Header="Datum" Binding="{Binding DatumKreiranja, StringFormat='dd.MM.yyyy.'}" Width="100"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Margin="15">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Razlog odbijanja:" VerticalAlignment="Center"
+                           Margin="0,0,10,0" FontSize="13"/>
+                <TextBox x:Name="RazlogTextBox" Width="400" FontSize="13" Padding="4"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Odobri" Padding="15,8" Margin="0,0,10,0"
+                        FontSize="14" Click="OdobriButton_Click"/>
+                <Button Content="Odbij" Padding="15,8"
+                        FontSize="14" Click="OdbijButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
